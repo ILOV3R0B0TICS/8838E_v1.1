@@ -163,27 +163,6 @@ cascade2.move(0);
    cascade2.move(-127);//second preload scored
 }
 
-
-void goal_safe_side_red()
-{
-  driveStraight2(-5000);
-}
-
-void Standard_AWP_blue()
-{ // done
-driveStraight2(4000);
-}
-
-
-void Goal_Rush_Blue()
-{ // incosistent, but done
-}
-
-// blue ring side touch bar bc not doing corner stack
-void goal_safe_side_blue()
-{
-}
-
 void Ring_Rush_blue()
 {
   banshee.move(-127);

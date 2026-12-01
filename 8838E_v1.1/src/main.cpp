@@ -226,7 +226,6 @@ banshee.move(127);
 // RatcheetClaw.move(claw ? -127 : 95);
 
 if(con.get_digital_new_press(E_CONTROLLER_DIGITAL_A)){
-goal_safe_side_red();
 
 }
 if (tankToggle){
@@ -260,6 +259,6 @@ delay(10);
 time += 10;
 
 }
-
+}
 }
 

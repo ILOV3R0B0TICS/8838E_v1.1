@@ -66,9 +66,6 @@ driveStraight2(-250);
 
 void RightSide()
 {
-  togglelf.move(127);
-  togglerf.move(127);
-  delay(500);
   cascade.move(110);
   cascade2.move(110);
   delay(500);

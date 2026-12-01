@@ -19,8 +19,7 @@
 #define DISTANCE_PORT 19
 #define ROTATION_PORT 4
 #define banshee_PORT 2
-#define togglelf_PORT 11
-#define togglerf_PORT 12
+
 
 
 pros::Motor LF (LF_PORT, pros::E_MOTOR_GEARSET_06, true); //keep

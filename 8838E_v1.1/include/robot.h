@@ -17,14 +17,15 @@ extern pros::Motor Intake;
 extern pros::Motor cascade;
 extern pros::Motor cascade2;
 extern pros::Motor banshee;
-extern pros::Motor togglelf;
-extern pros::Motor togglerf;
+extern pros::Motor banshee2;
+
 
 extern pros::Imu imu;
 extern pros::Optical eyes;
 extern pros::Rotation roto;
 extern pros::Distance dis;
 extern pros::Controller con;
+
 
 extern pros::ADIDigitalOut MogoMech;
 extern pros::ADIDigitalOut StakeWing;

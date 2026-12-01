@@ -66,13 +66,15 @@ driveStraight2(-250);
 
 void RightSide()
 {
+ togglelf.move(80);
+  togglerf.move(-80);
   cascade.move(110);
   cascade2.move(110);
   delay(500);
   cascade2.move(0);
   cascade.move(0);//cascadeup and hold
   delay(250);
-    driveStraight2(-450);//score preload
+    driveStraight2(-600);//score preload
     cascade.move(-90);
   cascade2.move(-90);
   delay(500);

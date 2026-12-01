@@ -19,7 +19,8 @@
 #define DISTANCE_PORT 19
 #define ROTATION_PORT 4
 #define banshee_PORT 2
-
+#define togglelf_PORT 11
+#define togglerf_PORT 12
 
 
 pros::Motor LF (LF_PORT, pros::E_MOTOR_GEARSET_06, true); //keep
@@ -34,6 +35,8 @@ pros::Motor cascade (cascade_port, pros::E_MOTOR_GEARSET_18, false);
 pros::Motor cascade2 (cascade2_port, pros::E_MOTOR_GEARSET_18, true);
 pros::Motor banshee (banshee_PORT, pros::E_MOTOR_GEARSET_06, true);
 pros::Motor RatcheetClaw (RatcheetClaw_port, pros::E_MOTOR_GEARSET_18, true);
+ pros::Motor togglelf (togglelf_PORT, pros::E_MOTOR_GEARSET_06, true);
+ pros::Motor togglerf (togglerf_PORT, pros::E_MOTOR_GEARSET_06, true);
 
 pros::Imu imu(IMU_PORT);
 pros::Optical eyes(OPTICAL_PORT);

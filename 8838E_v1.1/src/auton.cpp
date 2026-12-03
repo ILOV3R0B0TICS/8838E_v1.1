@@ -19,6 +19,8 @@ void DriveStraightAuto()
 
 void LeftSide()
 {
+   togglelf.move(80);
+  togglerf.move(-80);
   cascade.move(110);
   cascade2.move(110);
   delay(500);
@@ -111,7 +113,7 @@ cascade2.move(0);
   driveStraight2(1500);
   driveStraight2(-250);
  driveStraight2(1100);
- driveStraight2(-250);// second preload scored
+ driveStraight2(-250);// second pin scored
     cascade.move(-90);
   cascade2.move(-90);
   delay(500);
@@ -159,7 +161,6 @@ cascade2.move(0);
   delay(1000);
   cascade2.move(0);
   cascade.move(0);
-   Claw.set_value(true);
    driveStraight2(300);
     cascade.move(-127);
    cascade2.move(-127);//second preload scored
@@ -193,6 +194,8 @@ void Ring_Rush_blue()
 
 void skill_run()
 {
+   togglelf.move(80);
+  togglerf.move(-80);
   driveStraight2(-200);
   driveStraightSlow(450, 50);
   delay(250);

@@ -210,6 +210,7 @@ cascade2.move(0);
 if(con.get_digital_new_press(E_CONTROLLER_DIGITAL_Y)){
 	claw = !claw;
 }
+banshee.move(claw ? -127 : 105);
 
 if(con.get_digital(E_CONTROLLER_DIGITAL_L1)){		
 	togglelf.move(127);
@@ -220,12 +221,6 @@ else{
 	togglerf.move(0);
 }
 
-if(con.get_digital(E_CONTROLLER_DIGITAL_B)){
-banshee.move(127);
-}
-else{
-	banshee.move(50);
-}
 
 
 // //Claw.set_value(claw);

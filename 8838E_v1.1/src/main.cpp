@@ -177,6 +177,7 @@ bool LBC = false;
 int Macro = 0;
 bool IntakePiston = false;
 bool claw= false;
+int ratchet = 1;
 eyes.set_led_pwm(100);
 
 
@@ -208,26 +209,42 @@ cascade2.move(0);
 }
 
 if(con.get_digital_new_press(E_CONTROLLER_DIGITAL_Y)){
-	claw = !claw;
+	
+	if(ratchet == 1){
+		banshee.move(-127);
+		ratchet = 2;
+	}
+	else if(ratchet == 2){
+		banshee.move(105);
+		ratchet = 1;
+	}
 }
 banshee.move(claw ? -127 : 105);
 
+
 if(con.get_digital(E_CONTROLLER_DIGITAL_L1)){		
 	togglelf.move(127);
-	togglerf.move(127);
+	togglerf.move(-127);
 }
 else{
 	togglelf.move(0);
 	togglerf.move(0);
 }
 
+<<<<<<< HEAD
+=======
+if(con.get_digital(E_CONTROLLER_DIGITAL_B)){
+banshee.move(127);
+}
+
+>>>>>>> f5a5af46cb80f48ed14e420b7f9778605df1b052
 
 
 // //Claw.set_value(claw);
 // RatchetClaw.move(claw ? -127 : 95);
 
 if(con.get_digital_new_press(E_CONTROLLER_DIGITAL_A)){
-RightSide();
+LeftSide();
 
 }
 if (tankToggle){

@@ -19,15 +19,15 @@ void DriveStraightAuto()
 
 void LeftSide()
 {
-   togglelf.move(80);
-  togglerf.move(-80);
+   togglelf.move(60);
+  togglerf.move(-60);
   cascade.move(110);
   cascade2.move(110);
   delay(500);
   cascade2.move(0);
   cascade.move(0);//cascadeup and hold
   delay(250);
-    driveStraight2(-450);//score preload
+    driveStraight2(-565);//score preload
     cascade.move(-90);
   cascade2.move(-90);
   delay(500);
@@ -39,13 +39,13 @@ void LeftSide()
     driveTurn2(45);
     driveStraight2(-500);
     banshee.move(90);
-      driveArcR(-46, 300, 1200, 50);
+      driveArcR(-46, 380, 1200, 50);
   driveStraightSlow(-500, 25);
   delay(500);
   cascade2.move(-127);
   cascade.move(-127);
     delay(1000);
-  driveTurn2(-135);
+  driveTurn2(-125);
   driveStraightSlow(-1000, 25);
      cascade.move(0);
   cascade2.move(0);

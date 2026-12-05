@@ -219,7 +219,10 @@ if(con.get_digital_new_press(E_CONTROLLER_DIGITAL_Y)){
 		ratchet = 1;
 	}
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> parent of cf3a7b7 (override for the driver code and tkaing out skills run right side)
 
 if(con.get_digital(E_CONTROLLER_DIGITAL_L1)){		
 	togglelf.move(127);
@@ -234,7 +237,13 @@ if(con.get_digital(E_CONTROLLER_DIGITAL_B)){
 banshee.move(127);
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 
+=======
+else{
+	banshee.move(50);
+}
+>>>>>>> parent of cf3a7b7 (override for the driver code and tkaing out skills run right side)
 =======
 else{
 	banshee.move(50);

@@ -27,7 +27,7 @@ void LeftSide()
   cascade2.move(0);
   cascade.move(0);//cascadeup and hold
   delay(250);
-    driveStraight2(-565);//score preload
+    driveStraight2(-605);//score preload
     cascade.move(-90);
   cascade2.move(-90);
   delay(500);
@@ -37,9 +37,9 @@ void LeftSide()
       delay(300);
     driveArcL(45, 200, 1500, 50);
     driveTurn2(45);
-    driveStraight2(-500);
+    driveStraight2(-600);
     banshee.move(90);
-      driveArcR(-46, 380, 1200, 50);
+      driveArcR(-46, 420, 1200, 50);
   driveStraightSlow(-500, 25);
   delay(500);
   cascade2.move(-127);
@@ -58,112 +58,51 @@ void LeftSide()
   driveStraight2(500);
    cascade.move(0);
   cascade2.move(0);
-  driveTurn2(270);
-  driveArcR(120, 200, 1200, 50);
-  driveStraight2(1600);
-  driveStraight2(-400);
- driveStraight2(1100);
-driveStraight2(-250);
+ 
 }
 
 void RightSide()
 {
- togglelf.move(80);
-  togglerf.move(-80);
+  togglelf.move(60);
+  togglerf.move(-60);
   cascade.move(110);
   cascade2.move(110);
   delay(500);
   cascade2.move(0);
   cascade.move(0);//cascadeup and hold
   delay(250);
-    driveStraight2(-600);//score preload
+    driveStraight2(-605);//score preload
     cascade.move(-90);
   cascade2.move(-90);
   delay(500);
- cascade.move(0);
-cascade2.move(0);
- banshee.move(-90);
+  cascade.move(0);
+  cascade2.move(0);
+    banshee.move(-90);
       delay(300);
     driveArcR(45, 200, 1500, 50);
     driveTurn2(-45);
-    driveStraight2(-500);
+    driveStraight2(-650);
     banshee.move(90);
-      driveArcL(-46, 460, 1200, 50);
-  driveTurn2(-45);
+      driveArcL(-46, 420, 1200, 50);
   driveStraightSlow(-500, 25);
   delay(500);
   cascade2.move(-127);
   cascade.move(-127);
     delay(1000);
-  driveTurn2(135);
-  driveStraightSlow(-900, 25);
+  driveTurn2(125);
+  driveStraightSlow(-1000, 25);
      cascade.move(0);
   cascade2.move(0);
   delay(250);
   cascade.move(127);
   cascade2.move(127);
-  delay(1000);
+  delay(1500);
      cascade2.move(0);
   cascade.move(0);
   driveStraight2(500);
    cascade.move(0);
   cascade2.move(0);
-   driveTurn2(45);
-  driveArcL(70, 300, 1200, 50);
-  driveStraight2(1500);
-  driveStraight2(-250);
- driveStraight2(1100);
- driveStraight2(-250);// second pin scored
-    cascade.move(-90);
-  cascade2.move(-90);
-  delay(500);
-    banshee.move(-90);
-      delay(500);
-      driveStraightCSlow(300, 100);
-  cascade.move(-70);
-  cascade2.move(-70);
-   cascade.move(0);
-  cascade2.move(0);
-  banshee.move(90);
-  driveTurn2(-30);
-  driveStraightC(400);
-  driveTurn2(-30);
-  delay(250);
-  driveStraight2(-300);
-  driveStraightCSlow(450, 100);
-  delay(250);
-  driveStraight2(-300);
-  driveStraightCSlow(450, 100);
-  delay(250);
-   driveStraight2(0);
-   driveStraightSlow(0, 50);
-   delay(250);//toggle changed
-  driveStraightCSlow(-900, 50);
-  driveArcL(-46, 500, 1200, 50);
-   driveTurn2(-45);
-   driveStraightC(-300);
-   driveTurn2(-35);
-   driveStraightC(-360);
-   driveTurn2(-1);
-  driveStraightSlow(-100, 25);
-  banshee.move(90);
-  delay(500);
-  cascade2.move(-127);
-  cascade.move(-127);
-    delay(1000);
-  cascade.move(0);
-  cascade2.move(0);
-  driveTurn2(135);
-  driveStraightSlow(-900, 25);
-  delay(250);
-  cascade.move(127);
-  cascade2.move(127);
-  delay(1000);
-  cascade2.move(0);
-  cascade.move(0);
-   driveStraight2(300);
-    cascade.move(-127);
-   cascade2.move(-127);//second preload scored
+ 
 }
 
 

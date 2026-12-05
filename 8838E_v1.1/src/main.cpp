@@ -9,7 +9,7 @@ bool stay_clamp = true;
 using namespace pros;
 using namespace std;
 
-int atn = 2;
+int atn = 3;
 string autstr;
 // Task colorSortTask;
 // bool colorSortActive = false;
@@ -163,6 +163,7 @@ while(true){
 void opcontrol() {
 
 
+
 bool arcToggle = true;
 bool tankToggle=false;
 bool StakeWingToggle=false;
@@ -177,7 +178,6 @@ bool LBC = false;
 int Macro = 0;
 bool IntakePiston = false;
 bool claw= false;
-int ratchet = 1;
 eyes.set_led_pwm(100);
 
 
@@ -222,15 +222,18 @@ else{
 	togglerf.move(0);
 }
 
-
-
-// //Claw.set_value(claw);
-// RatchetClaw.move(claw ? -127 : 95);
+if(con.get_digital_new_press(E_CONTROLLER_DIGITAL_LEFT)){
+	driveTurn2(30);
+}
 
 if(con.get_digital_new_press(E_CONTROLLER_DIGITAL_A)){
-LeftSide();
-
+	LeftSide();
 }
+
+if(con.get_digital_new_press(E_CONTROLLER_DIGITAL_B)){
+	RightSide();
+}
+
 if (tankToggle){
 	LF.move(con.get_analog(ANALOG_LEFT_Y));
 	LM.move(con.get_analog(ANALOG_LEFT_Y));

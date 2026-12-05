@@ -231,13 +231,10 @@ else{
 	togglerf.move(0);
 }
 
-<<<<<<< HEAD
-=======
 if(con.get_digital(E_CONTROLLER_DIGITAL_B)){
 banshee.move(127);
 }
 
->>>>>>> f5a5af46cb80f48ed14e420b7f9778605df1b052
 
 
 // //Claw.set_value(claw);

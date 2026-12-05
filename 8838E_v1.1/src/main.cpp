@@ -198,9 +198,9 @@ int right = power - turn;
 
 if(con.get_digital(E_CONTROLLER_DIGITAL_R1)){
 cascade.move(127);
-cascade2.move(127);
+cascade2.move(-127);
 } else if(con.get_digital(E_CONTROLLER_DIGITAL_R2)){
-cascade.move(-127);
+cascade.move(127);
 cascade2.move(-127);
 }
 else{

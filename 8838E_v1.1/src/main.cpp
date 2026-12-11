@@ -227,11 +227,11 @@ if(con.get_digital_new_press(E_CONTROLLER_DIGITAL_LEFT)){
 }
 
 if(con.get_digital_new_press(E_CONTROLLER_DIGITAL_A)){
-	LeftSide();
+	driveArcR(90, 1000, 5000, 100);
 }
 
 if(con.get_digital_new_press(E_CONTROLLER_DIGITAL_B)){
-	RightSide();
+	LeftSide();
 }
 
 if (tankToggle){

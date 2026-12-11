@@ -5,9 +5,10 @@
 #ifndef PIDH
 #define PIDH
 
+#define Straight_Inner_KP 1.2
 #define STRAIGHT_KP 1.05
 #define STRAIGHT_KI 0.05
-#define STRAIGHT_KD 20
+#define STRAIGHT_KD 11
 #define STRAIGHT_INTEGRAL_KI 40//
 #define STRAIGHT_MAX_INTEGRAL 14.5//
 
@@ -42,6 +43,7 @@ extern void driveSortHoldblueC(int target, int speed);
 extern void WallStakePos(int speed, int SlowSense);
 extern void RingHold(int speed);
 extern void driveTurnT(int target);
+extern void driveStraightSlowM(int target, int speed, int timeout2);
 
 
 extern int color;
@@ -84,8 +86,8 @@ extern int viewTime;
 
 //arc turn stuff
 #define ARC_HEADING_KP 2.0 //make it bigger untill u can see it correcting along the path // 40
-#define ARC_HEADING_KI 0
-#define ARC_HEADING_KD 45 // make it bigger untill it is smooth //18
+#define ARC_HEADING_KI 0.1
+#define ARC_HEADING_KD 25 // make it bigger untill it is smooth //18
 #define ARC_HEADING_MAX_INTEGRAL 0
 #define ARC_HEADING_INTEGRAL_KI 0 // to- do list, tune 
 

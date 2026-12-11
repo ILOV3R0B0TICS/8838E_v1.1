@@ -482,7 +482,7 @@ void driveStraight(int target) {
     while (true){
         encoderAVG = (LF.get_position() + RF.get_position()) / 2;
          if(abs(target - encoderAVG) < 25){
-            setConstants(1.5, 0, 0);
+            setConstants(Straight_Inner_KP, 0, 0);
         } else{
             setConstants(STRAIGHT_KP, STRAIGHT_KI, STRAIGHT_KD); 
         }   
@@ -968,7 +968,7 @@ void driveStraight2(int target) {
     while (true){
         encoderAVG = (LF.get_position() + RF.get_position()) / 2;
         if(abs(target - encoderAVG) < 25){
-            setConstants(1.00, 0, 0);
+            setConstants(Straight_Inner_KP, 0, 0);
         } else{
             setConstants(STRAIGHT_KP, STRAIGHT_KI, STRAIGHT_KD); 
         }  
@@ -1061,7 +1061,7 @@ void driveStraightRush(int target) {
     while (true){
         encoderAVG = (LF.get_position() + RF.get_position()) / 2;
         if(abs(target - encoderAVG) < 25){
-            setConstants(3, 0, 0);
+            setConstants(Straight_Inner_KP, 0, 0);
         } else{
             setConstants(STRAIGHT_KP, STRAIGHT_KI, STRAIGHT_KD); 
         }   
@@ -1160,7 +1160,7 @@ void driveStraightC(int target) {
     while (true){
         encoderAVG = (LF.get_position() + RF.get_position()) / 2;
         if(abs(target - encoderAVG) < 25){
-            setConstants(3, 0, 0);
+            setConstants(Straight_Inner_KP, 0, 0);
         } else{
             setConstants(STRAIGHT_KP, STRAIGHT_KI, STRAIGHT_KD); 
         }   
@@ -1432,6 +1432,101 @@ if(trueTarget > 180) {
 
     
 }
+void driveStraightSlowM(int target, int speed, int timeout2) { // RETUNE TIMEOUT!! SLOW PID!
+
+    int timeout = 30000;
+
+    double x = 0;
+    x = double(abs(target));
+    //timeout = (-0.00000000000123484* pow(x,5)) + (  0.00000000627166 * pow(x,4)) + (-0.0000105716 * pow(x,3)) + (0.00724752* pow(x,2)) + (-1.45608 * x) + 748.0979; 
+     // timeout = timeout * (2 - (double(speed)/100.0));
+    timeout = timeout2;
+    double voltage;
+    double encoderAVG;
+    int count = 0;
+   // double init_heading = imu.get_heading();
+    double headingError = 0;
+    int cycleTime = 0;
+    time2 = 0;
+
+    setConstants(STRAIGHT_KP, STRAIGHT_KI, STRAIGHT_KD);
+    
+    resetEncoders();
+
+    while (true){
+        encoderAVG = (LF.get_position() + RF.get_position()) / 2;
+        if(abs(target - encoderAVG) < 25){
+            setConstants(Straight_Inner_KP, 0, 0);
+        } else{
+            setConstants(STRAIGHT_KP, STRAIGHT_KI, STRAIGHT_KD); 
+        }   
+        voltage = calcPID(target, encoderAVG, STRAIGHT_INTEGRAL_KI, STRAIGHT_MAX_INTEGRAL);
+
+if(trueTarget > 180) {
+    trueTarget = (trueTarget - 360);
+}
+
+
+        
+       double position = imu.get_heading();
+
+      if(position > 180){
+        position = position - 360;
+      }
+
+    if((trueTarget < 0) && (position > 0)){
+        if((position - trueTarget ) >= 180){
+            trueTarget = trueTarget + 360;
+            position = imu.get_heading();
+        }
+    }else if((trueTarget > 0) && (position < 0)){
+        if ((trueTarget - position) >= 180){
+            position = imu.get_heading();
+        }
+     }
+    
+    
+    setConstants(HEADING_KP, HEADING_KI, HEADING_KD);  
+        headingError = calcPID2(trueTarget, position, HEADING_INTEGRAL_KI, HEADING_MAX_INTEGRAL);
+
+        if(voltage > 127 * double(speed)/100){
+            voltage = 127 * double(speed)/100;
+        } else if (voltage < -127 * double(speed)/100){
+            voltage = -127 * double(speed)/100;
+        }
+
+        chasMove((voltage + headingError), (voltage + headingError), (voltage + headingError), (voltage - headingError), (voltage - headingError),(voltage - headingError));
+        if (abs(target - encoderAVG) <= 4) count++;
+        if (count >= 20 || time2 > timeout){
+           break;
+        }
+
+        delay(10);
+        if(time2 % 50 == 0 && time2 % 100 != 0 && time2 % 150!= 0){
+            con.print(0,0, "ERROR: %f           ", float(time2));
+        }
+         if(time2 % 50 == 0 && time2 % 100 != 0){
+            con.print(2,0, "EncoderAVG: %f           ", float(LF.get_encoder_units()));
+        }
+         if(time2 % 50 == 0){
+            con.print(1,0, "Time2: %f           ", float(time2));
+        }
+        
+        
+        time2 += 10;
+
+
+    }
+    LF.brake();
+    RF.brake();
+    LM.brake();
+    RM.brake();
+    LB.brake();
+    RB.brake();
+
+    
+}
+
 
 void driveSortHoldRed(int target, int speed) {
     if (target > 0){
@@ -1871,7 +1966,7 @@ void driveStraightSlow(int target, int speed) { // RETUNE TIMEOUT!! SLOW PID!
     while (true){
         encoderAVG = (LF.get_position() + RF.get_position()) / 2;
         if(abs(target - encoderAVG) < 25){
-            setConstants(1.5, 0, 0);
+            setConstants(Straight_Inner_KP, 0, 0);
         } else{
             setConstants(STRAIGHT_KP, STRAIGHT_KI, STRAIGHT_KD); 
         }   
@@ -1980,7 +2075,7 @@ void driveStraightCSlow(int target, int speed) {
         encoderAVG = (LF.get_position() + RF.get_position()) / 2;
 
         if (abs(target - encoderAVG) < 25) {
-            setConstants(1.5, 0, 0);
+            setConstants(Straight_Inner_KP, 0, 0);
         } else {
             setConstants(STRAIGHT_KP, STRAIGHT_KI, STRAIGHT_KD);
         }

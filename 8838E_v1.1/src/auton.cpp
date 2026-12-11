@@ -43,9 +43,9 @@ void LeftSide()
   driveStraight2(-1000);
   driveStraightSlow(-500, 25);
   driveTurn2(180);
-  cascade.move(110);
-  cascade2.move(110);
-  delay(500);
+  cascade.move(127);
+  cascade2.move(127);
+  delay(800);
   cascade2.move(0);
   cascade.move(0);//cascadeup and hold
    driveStraightSlow(-750, 75);

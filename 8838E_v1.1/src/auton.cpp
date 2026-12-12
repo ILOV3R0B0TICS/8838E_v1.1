@@ -260,121 +260,130 @@ void Ring_Rush_blue()
 
 void skill_run()
 {
-   togglelf.move(80);
-  togglerf.move(-80);
-  driveStraight2(-200);
-  driveStraightSlow(450, 50);
-  delay(250);
-  driveStraight2(-200);
-  driveStraightSlow(450, 50);
-  delay(250);
-  driveStraight2(-650);
-  driveTurn2(90);
-   cascade.move(100);
-  cascade2.move(100);
-  delay(500);
-  cascade2.move(0);
-  cascade.move(0);//cascadeup and hold
-  driveStraight2(-1000);
-  cascade.move(-50);
-  cascade2.move(-50);
-  delay(500);
-  cascade2.move(0);
-  cascade.move(0);
-  banshee.move(-127);
-  Intake.move(-127);
-  delay(500);
-  driveStraight2(925);
-  driveTurn2(45);
-  banshee.move(127);
-  cascade.move(-50);
-  cascade2.move(-50);
-  delay(500);
-  cascade2.move(0);
-  cascade.move(0);
-  driveStraightSlow(-1300, 25);
-   cascade.move(80);
-  cascade2.move(80);
-  delay(500);
-  cascade2.move(0);
-  cascade.move(0);
-  driveStraight2(-400);
-  driveTurn2(180);
-  cascade.move(100);
-  cascade2.move(100);
-  delay(500);
-  cascade2.move(0);
-  cascade.move(0);//cascadeup and hold
-  driveStraight2(-1200);
-  cascade.move(-100);
-  cascade2.move(-100);
-  delay(500);
-  cascade2.move(0);
-  cascade.move(0);
-  banshee.move(-127);
-  Intake.move(-127);//cup and pin #1 scored
-  delay(500);
-   driveStraight2(1100);
-  driveTurn2(135);
-  banshee.move(127);
-  cascade.move(-50);
-  cascade2.move(-50);
-  delay(500);
-  cascade2.move(0);
-  cascade.move(0);
-  driveStraightSlow(-1600, 25);
-   cascade.move(80);
-  cascade2.move(80);
-  delay(500);
-  cascade2.move(0);
-  cascade.move(0);
-  driveStraight2(-400);
-  driveTurn2(-95);
+// Cascade lift heights in motor degrees (tune these)
+  const double LIFT_1 = 1560;//was 1300ms at 127
+  const double LIFT_2 = 2340;//was 1950ms at 127
+  const double LIFT_3 = 2700;//was 2250ms at 127
+  const double LIFT_4 = 3060;//was 2550ms at 127
+  cascade.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+  cascade2.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+
+  // Skills Auton
+  togglelf.move(127);
+  togglerf.move(-127);
+  delay(750);
+  togglelf.move(0);
+  togglerf.move(0);
   cascade.move(127);
   cascade2.move(127);
-  delay(1000);
+  delay(500);
   cascade2.move(0);
   cascade.move(0);//cascadeup and hold
-  driveStraight2(-1500);
-  cascade.move(-100);
-  cascade2.move(-100);
-  delay(500);
+  driveStraightSlow(-615, 80);
+  cascade.move(-127);
+  cascade2.move(-127);
+  delay(600);
   cascade2.move(0);
   cascade.move(0);
-  banshee.move(-127);
-  Intake.move(-127);//cup and pin #2 scored
-  delay(500);
-  driveStraightSlow(1750, 50);
-  banshee.move(127);
-   cascade.move(-100);
-  cascade2.move(-100);
-  delay(500);
+  delay(250);
+  banshee.move(-127);//open claw
+  driveStraight2(-50);
+  driveStraight2(550);
+  banshee.move(105);//close claw
+  driveTurn2(45);
+  driveStraightSlow(-1800, 45);
+  driveTurn2(152);
+  driveStraightSlow(750, 45);
+  driveTurn2(122);
+  driveStraightSlow(-950, 45);
+  delay(250);
+  driveStraight(680);
+  driveTurn2(217);
+  cascade.move_relative(LIFT_1, 200);
+  cascade2.move_relative(LIFT_1, 200);//cascadeup and hold (runs while driving)
+  delay(250);
+  driveStraightSlow(-1600, 50);//first match load
+  while (cascade.get_position() < cascade.get_target_position() - 20) {
+    delay(10);//wait for cascade to get up
+  }
+  cascade.move(-90);
+  cascade2.move(-90);
+  delay(1200);
   cascade2.move(0);
   cascade.move(0);
-  driveTurn2(180);
-  driveStraight2(-600);
-   cascade.move(50);
-  cascade2.move(50);
-  delay(500);
+  banshee.move(-127);//open claw, pin #1 scored
+  driveStraight2(1500);
+  banshee.move(105);//close claw
+  driveTurn2(121);
+  driveStraightSlow(-760, 60);
+  delay(250);
+  driveStraight(700);
+  driveTurn2(211);
+  cascade.move_relative(LIFT_2, 200);
+  cascade2.move_relative(LIFT_2, 200);//cascadeup and hold (runs while driving)
+  delay(600);
+  driveStraightSlow(-1600, 50);
+  while (cascade.get_position() < cascade.get_target_position() - 20) {
+    delay(10);//wait for cascade to get up
+  }
+  cascade.move(-90);
+  cascade2.move(-90);
+  delay(1000);
+  banshee.move(-127);//open claw, pin #2 scored
+  delay(800);
+  cascade2.move(0);
+  cascade.move(0);
+  driveStraight2(1500);
+  banshee.move(105);//close claw
+  driveTurn2(121);
+  driveStraightSlow(-900, 70);
+  delay(250);
+  driveStraight(700);
+  driveTurn2(215);
+  cascade.move_relative(LIFT_3, 200);
+  cascade2.move_relative(LIFT_3, 200);//cascadeup and hold (runs while driving)
+  delay(900);
+  driveStraightSlow(-1600, 50);
+  while (cascade.get_position() < cascade.get_target_position() - 20) {
+    delay(10);//wait for cascade to get up
+  }
+  cascade.move(-90);
+  cascade2.move(-90);
+  delay(1400);
+  banshee.move(-127);//open claw, pin #3 scored
+  cascade2.move(0);
+  cascade.move(0);
+  driveStraight2(1500);
+  banshee.move(105);//close claw
+  cascade.move(-90);
+  cascade2.move(-90);
+  delay(800);
+  cascade2.move(0);
+  cascade.move(0);
+  //50 point auton 1 minute
+  driveTurn2(123);
+  driveStraightSlow(-900, 70);
+  delay(250);
+  driveStraight2(700);
+  driveTurn2(215);
+  cascade.move_relative(LIFT_4, 200);
+  cascade2.move_relative(LIFT_4, 200);//cascadeup and hold (runs while driving)
+  delay(1500);
+  driveStraightSlow(-1700, 55);
+  while (cascade.get_position() < cascade.get_target_position() - 20) {
+    delay(10);//wait for cascade to get up
+  }
+  cascade.move(-90);
+  cascade2.move(-90);
+  delay(1700);
+  banshee.move(-127);//open claw, pin #4 scored
+  delay(800);
   cascade2.move(0);
   cascade.move(0);
   driveStraight2(600);
-  driveTurn2(-90);
-  cascade.move(127);
-  cascade2.move(127);
-  delay(1000);
-  cascade2.move(0);
-  cascade.move(0);//cascadeup and hold
-  driveStraight2(-2000);
-   cascade.move(-80);
-  cascade2.move(-80);
-  delay(1000);
-  cascade2.move(0);
-  cascade.move(0);
-  banshee.move(-127);
-  Intake.move(-127);//cup and pin #3 scored
-  delay(500);
-  driveStraightSlow(2000, 50);
+  //48 point auton 0:55 minute
+  driveTurn2(260);
+  driveStraightSlow(-2500, 70);
 
 }
 

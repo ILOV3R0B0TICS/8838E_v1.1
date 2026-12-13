@@ -19,6 +19,7 @@ void DriveStraightAuto()
 
 void LeftSide()
 {
+  banshee.move(0);
   togglelf.move(127);
   togglerf.move(-127);
   cascade.move(110);

@@ -195,6 +195,7 @@ int RX = con.get_analog(ANALOG_RIGHT_X);
 int turn = int(pow(RX, 3)/ 16129);
 int left= power + turn; 
 int right = power - turn;
+banshee.move(0);
 
 if(con.get_digital(E_CONTROLLER_DIGITAL_R1)){
 cascade.move(127);

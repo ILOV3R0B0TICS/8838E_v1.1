@@ -9,7 +9,7 @@ bool stay_clamp = true;
 using namespace pros;
 using namespace std;
 
-int atn = 1;
+int atn = 2;
 string autstr;
 // Task colorSortTask;
 // bool colorSortActive = false;
@@ -195,7 +195,7 @@ int RX = con.get_analog(ANALOG_RIGHT_X);
 int turn = int(pow(RX, 3)/ 16129);
 int left= power + turn; 
 int right = power - turn;
-banshee.move(0);
+
 
 if(con.get_digital(E_CONTROLLER_DIGITAL_R1)){
 cascade.move(127);
@@ -214,9 +214,8 @@ if(con.get_digital_new_press(E_CONTROLLER_DIGITAL_Y)){
 }
 banshee.move(claw ? -127 : 105);
 
-if(con.get_digital_new_press(E_CONTROLLER_DIGITAL_L2)){
-	banshee.move(0);
-}
+
+
 if(con.get_digital(E_CONTROLLER_DIGITAL_L1)){		
 	togglelf.move(127);
 	togglerf.move(-127);

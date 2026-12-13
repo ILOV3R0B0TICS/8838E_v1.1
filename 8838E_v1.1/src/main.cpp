@@ -214,6 +214,9 @@ if(con.get_digital_new_press(E_CONTROLLER_DIGITAL_Y)){
 }
 banshee.move(claw ? -127 : 105);
 
+if(con.get_digital_new_press(E_CONTROLLER_DIGITAL_L2)){
+	banshee.move(0);
+}
 if(con.get_digital(E_CONTROLLER_DIGITAL_L1)){		
 	togglelf.move(127);
 	togglerf.move(-127);

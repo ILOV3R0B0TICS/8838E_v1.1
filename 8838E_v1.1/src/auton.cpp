@@ -81,6 +81,8 @@ void LeftSide()
   cascade.move(0);
   banshee.move(-127);
   delay(100);
+  banshee.move(-127);
+  driveStraight2(500);
 
 
   
@@ -173,10 +175,12 @@ void LeftSide()
 
 void RightSide()
 {
-   togglelf.move(127);
+
+    banshee.move(0);
+  togglelf.move(127);
   togglerf.move(-127);
-  cascade.move(110);
-  cascade2.move(110);
+  cascade.move(127);
+  cascade2.move(127);
   delay(500);
   cascade2.move(0);
   cascade.move(0);//cascadeup and hold
@@ -194,7 +198,7 @@ void RightSide()
   driveStraight2(750);
   driveTurn2(45);
   driveStraight2(-1000);
-  driveStraightCSlow(-100, 25);
+  driveStraightCSlow(-150, 25);
   banshee.move(127);
   driveStraightSlow(-400, 25);
   driveTurn2(180);
@@ -212,7 +216,6 @@ void RightSide()
   cascade.move(0);
   banshee.move(-127);
   delay(100);
-
   driveStraight2(750);
   driveTurn2(-225);
   driveStraight2(-1000);
@@ -234,6 +237,67 @@ void RightSide()
   cascade.move(0);
   banshee.move(-127);
   delay(100);
+  //  togglelf.move(127);
+  // togglerf.move(-127);
+  // cascade.move(110);
+  // cascade2.move(110);
+  // delay(500);
+  // cascade2.move(0);
+  // cascade.move(0);//cascadeup and hold
+  // delay(250);
+  // driveArcL(-90, 225, 750, 50);
+  // driveStraightSlow(-500, 75);
+  // driveStraightSlowM(-200, 50, 300);
+  // cascade.move(-100);
+  // cascade2.move(-100);
+  // delay(500);
+  // cascade2.move(0);
+  // cascade.move(0);
+  // banshee.move(-127);
+  // delay(100);
+  // driveStraight2(750);
+  // driveTurn2(45);
+  // driveStraight2(-1000);
+  // driveStraightCSlow(-100, 25);
+  // banshee.move(127);
+  // driveStraightSlow(-400, 25);
+  // driveTurn2(180);
+  // cascade.move(127);
+  // cascade2.move(127);
+  // delay(800);
+  // cascade2.move(0);
+  // cascade.move(0);//cascadeup and hold
+  //  driveStraightSlow(-850, 75);
+  // driveStraightSlowM(-200, 50, 250);
+  // cascade.move(-127);
+  // cascade2.move(-127);
+  // delay(500);
+  // cascade2.move(0);
+  // cascade.move(0);
+  // banshee.move(-127);
+  // delay(100);
+
+  // driveStraight2(750);
+  // driveTurn2(-225);
+  // driveStraight2(-1000);
+  // driveStraightCSlow(-100, 25);
+  // banshee.move(127);
+  // driveStraightSlow(-400, 25);
+  // driveTurn2(-90);
+  // cascade.move(127);
+  // cascade2.move(127);
+  // delay(800);
+  // cascade2.move(0);
+  // cascade.move(0);//cascadeup and hold
+  //  driveStraightSlow(-900, 75);
+  // driveStraightSlowM(-200, 50, 300);
+  // cascade.move(-100);
+  // cascade2.move(-100);
+  // delay(800);
+  // cascade2.move(0);
+  // cascade.move(0);
+  // banshee.move(-127);
+  // delay(100);
   // togglelf.move(60);
   // togglerf.move(-60);
   // cascade.move(110);

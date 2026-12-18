@@ -30,7 +30,7 @@ void LeftSide()
   delay(250);
   driveArcR(-90, 225, 750, 50);
   driveStraightSlow(-500, 75);
-  driveStraightSlowM(-200, 50, 300);
+  driveStraightSlowM(-200, 50, 400);
   cascade.move(-100);
   cascade2.move(-100);
   delay(500);
@@ -41,7 +41,7 @@ void LeftSide()
   driveStraight2(750);
   driveTurn2(-45);
   driveStraight2(-1000);
-  driveStraightCSlow(-150, 25);
+  driveStraightCSlow(-235, 25);
   banshee.move(127);
   driveStraightSlow(-400, 25);
   driveTurn2(180);
@@ -342,14 +342,52 @@ void RightSide()
 
 void goal_safe_side_red()
 {
-  driveStraight2(-5000);
+   banshee.move(0);
+  togglelf.move(127);
+  togglerf.move(-127);
+  cascade.move(127);
+  cascade2.move(127);
+  delay(500);
+  cascade2.move(0);
+  cascade.move(0);//cascadeup and hold
+  delay(250);
+  driveArcR(-90, 225, 750, 50);
+  driveStraightSlow(-500, 75);
+  driveStraightSlowM(-200, 50, 400);
+  cascade.move(-100);
+  cascade2.move(-100);
+  delay(500);
+  cascade2.move(0);
+  cascade.move(0);
+  banshee.move(-127);
 }
 
-void Standard_AWP_blue()
+void  lf_preload_only()
+{
+  banshee.move(0);
+  togglelf.move(127);
+  togglerf.move(-127);
+  cascade.move(127);
+  cascade2.move(127);
+  delay(500);
+  cascade2.move(0);
+  cascade.move(0);//cascadeup and hold
+  delay(250);
+  driveArcR(-90, 225, 750, 50);
+  driveStraightSlow(-500, 75);
+  driveStraightSlowM(-200, 50, 400);
+  cascade.move(-100);
+  cascade2.move(-100);
+  delay(500);
+  cascade2.move(0);
+  cascade.move(0);
+  banshee.move(-127);
+   driveStraight2(250);
+}
+
+void Ring_Rush_blue()
 { // done
-driveStraight2(4000);
 }
-
 
 void Goal_Rush_Blue()
 { // incosistent, but done
@@ -360,8 +398,27 @@ void goal_safe_side_blue()
 {
 }
 
-void Ring_Rush_blue()
+void  rf_preload_only()
 {
+    banshee.move(0);
+  togglelf.move(127);
+  togglerf.move(-127);
+  cascade.move(127);
+  cascade2.move(127);
+  delay(500);
+  cascade2.move(0);
+  cascade.move(0);//cascadeup and hold
+  delay(250);
+  driveArcL(-90, 300, 750, 50);
+  driveStraightSlow(-500, 75);
+  driveStraightSlowM(-200, 50, 400);
+  cascade.move(-100);
+  cascade2.move(-100);
+  delay(500);
+  cascade2.move(0);
+  cascade.move(0);
+  banshee.move(-127);
+  driveStraight2(250);
 }
 
 void skill_run()
@@ -530,42 +587,42 @@ void autonomous()
   }
   else if (atn == 0)
   {
-    DriveStraightAuto();
+    DriveStraightAuto(); //0
   }
   else if (atn == 1)
   {
-    RightSide();
+    RightSide(); //1
   }
   else if (atn == 2)
   {
-    LeftSide();
+    LeftSide(); //2
   }
   else if (atn == 3)
   {
-     Standard_AWP_blue();
+     lf_preload_only();//3
   }
   else if (atn == 4)
   {
-    Goal_Rush_Blue();
+     rf_preload_only();//4
   }
   else if (atn == 5)
   {
-    goal_safe_side_blue();
+    goal_safe_side_blue();//5
   }
   else if (atn == 6)
   {
-    goal_safe_side_red();
+    goal_safe_side_red();//6
   }
   else if (atn == 7)
   {
-    Ring_Rush_Red();
+    Ring_Rush_Red();//7
   }
   else if (atn == 8)
   {
-    Ring_Rush_blue();
+    Ring_Rush_blue();//8
   }
   else if (atn == 9)
   {
-    skill_run();
+    skill_run();//9
   }
 }

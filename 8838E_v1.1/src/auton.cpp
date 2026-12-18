@@ -59,7 +59,6 @@ void LeftSide()
   cascade.move(0);
   banshee.move(-127);
   delay(100);
-
   driveStraight2(750);
   driveTurn2(225);
   driveStraight2(-1000);
@@ -363,7 +362,6 @@ void goal_safe_side_blue()
 
 void Ring_Rush_blue()
 {
-  banshee.move(-127);
 }
 
 void skill_run()

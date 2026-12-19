@@ -39,7 +39,7 @@ void LeftSide()
   banshee.move(-127);
   delay(100);
   driveStraight2(750);
-  driveTurn2(-55);
+  driveTurn2(-45);
   driveStraight2(-1000);
   driveStraightCSlow(-240, 25);
   banshee.move(127);//pick up cup and pin

@@ -41,16 +41,16 @@ void LeftSide()
   driveStraight2(750);
   driveTurn2(-45);
   driveStraight2(-1000);
-  driveStraightCSlow(-240, 25);
+  driveStraightCSlow(-210, 25);
   banshee.move(127);//pick up cup and pin
   driveStraightSlow(-400, 25);
-  driveTurn2(170);
+  driveTurn2(180);
   cascade.move(127);
   cascade2.move(127);
   delay(800);
   cascade2.move(0);
   cascade.move(0);//cascadeup and hold
-   driveStraightSlow(-850, 75);
+   driveStraightSlow(-900, 75);
   driveStraightSlowM(-200, 50, 250);
   cascade.move(-127);
   cascade2.move(-127);
